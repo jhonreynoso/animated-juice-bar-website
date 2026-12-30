@@ -1,0 +1,25 @@
+---
+import type { Strand } from '../../scripts/slice/geometry';
+import JuiceDrop from './JuiceDrop.astro';
+
+interface Props {
+  strand: Strand;
+  position: number;
+}
+
+const { strand, position } = Astro.props;
+const puddle = { rx: strand.thickness * 1.7, ry: strand.thickness * 0.62 };
+---
+
+{/* Every part of a strand, hidden until the scroll script needs it. */}
+<g data-strand={position}>
+  <g display="none" data-stretched>
+    <path data-body></path>
+    <path stroke="#fff" stroke-linecap="round" opacity="0.6" data-shine></path>
+    <ellipse {...puddle} data-fruit-puddle></ellipse>
+    <ellipse {...puddle} data-wedge-puddle></ellipse>
+    <JuiceDrop data-middle-drop />
+  </g>
+  <JuiceDrop data-falling-drop />
+  <JuiceDrop data-hanging-drop />
+</g>

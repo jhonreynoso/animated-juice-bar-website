@@ -1,0 +1,59 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { getFlavor } from '../../lib/flavor-list';
+import { getFlavorPhoto } from '../../lib/images';
+import {
+  REMAINDER_CLIP_PATH,
+  strands,
+  VIEW_SIZE,
+  WEDGE_CLIP_PATH,
+} from '../../scripts/slice/geometry';
+import JuiceStrand from './JuiceStrand.astro';
+
+type Props = HTMLAttributes<'div'>;
+
+const { class: className, ...attributes } = Astro.props;
+const { src, width, height } = getFlavorPhoto(getFlavor(0));
+const photo = { src, width, height, alt: '', loading: 'lazy' } as const;
+---
+
+<div
+  class:list={['sliced-fruit', className]}
+  role="img"
+  aria-label="Un gajo que se separa de la fruta mientras cae el jugo"
+  data-sliced-fruit
+  {...attributes}
+>
+  <img {...photo} class="layer" style={{ 'clip-path': REMAINDER_CLIP_PATH }} data-remainder />
+  <svg class="layer strands" viewBox={`0 0 ${VIEW_SIZE} ${VIEW_SIZE}`} aria-hidden="true">
+    {strands.map((strand, i) => (
+      <JuiceStrand strand={strand} position={i} />
+    ))}
+  </svg>
+  <img {...photo} class="layer" style={{ 'clip-path': WEDGE_CLIP_PATH }} data-wedge />
+</div>
+
+<style>
+  .sliced-fruit::before {
+    content: '';
+    position: absolute;
+    inset: -6%;
+    border-radius: 50%;
+    background: #0c0603;
+    box-shadow:
+      inset 0 0 0 3px rgb(255 255 255 / 12%),
+      0 40px 80px rgb(0 0 0 / 60%);
+  }
+
+  .layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .strands {
+    fill: var(--juice);
+  }
+</style>

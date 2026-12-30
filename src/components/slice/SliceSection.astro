@@ -1,0 +1,92 @@
+---
+import { sliceCopy } from '../../data/sections';
+import SlicedFruit from './SlicedFruit.astro';
+---
+
+<section id="slice" class="slice" data-section="slice">
+  <div class="stage" data-slice-stage>
+    <div class="copy">
+      <h2 class="title">{sliceCopy.title}</h2>
+      <p class="text">{sliceCopy.text}</p>
+    </div>
+    <SlicedFruit class="fruit" />
+  </div>
+</section>
+
+<style>
+  .slice {
+    overflow: hidden;
+    background: var(--night);
+    color: var(--paper);
+  }
+
+  .stage {
+    --fruit-size: min(47vw, 86svh);
+
+    position: relative;
+    height: 100svh;
+    min-height: 600px;
+  }
+
+  .stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 70% 55%, var(--glow), transparent 46%);
+    opacity: 0.5;
+  }
+
+  .copy {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: var(--gutter);
+    width: min(38vw, 520px);
+    transform: translateY(-50%);
+  }
+
+  .title {
+    color: var(--juice);
+    font-size: clamp(52px, 7.4vw, 124px);
+  }
+
+  .text {
+    max-width: 32ch;
+    margin-top: 18px;
+  }
+
+  .fruit {
+    position: absolute;
+    top: calc(57% - var(--fruit-size) / 2);
+    left: calc(72% - var(--fruit-size) / 2);
+    width: var(--fruit-size);
+    height: var(--fruit-size);
+  }
+
+  @media (width < 900px) {
+    .stage {
+      --fruit-size: min(96vw, 49svh);
+    }
+
+    .copy {
+      top: 86px;
+      right: 16px;
+      width: auto;
+      transform: none;
+    }
+
+    .title {
+      font-size: min(15.5vw, 7.6svh);
+    }
+
+    .text {
+      margin-top: 8px;
+    }
+
+    .fruit {
+      top: auto;
+      bottom: -2svh;
+      left: calc(50% - var(--fruit-size) / 2);
+    }
+  }
+</style>
