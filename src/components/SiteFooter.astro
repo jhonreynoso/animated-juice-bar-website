@@ -1,0 +1,19 @@
+---
+import { site } from '../data/site';
+---
+
+<footer class="footer">{site.footer}</footer>
+
+<style>
+  /* It sits over the photo of the closing section. */
+  .footer {
+    position: absolute;
+    z-index: 2;
+    right: 16px;
+    bottom: 22px;
+    left: 16px;
+    color: var(--paper);
+    font-size: 14px;
+    text-align: center;
+  }
+</style>

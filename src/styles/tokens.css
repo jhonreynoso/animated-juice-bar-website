@@ -1,0 +1,13 @@
+/* The colors of the current flavor (--glow, --shade, --ink, --word, --juice, --texture)
+   come from src/data/flavors.ts and are set on <html>. */
+:root {
+  color-scheme: light;
+
+  --paper: #fff8ea;
+  --coal: #22140a;
+  --night: #1b0f08;
+  --sand: #dcc9a8;
+  --font-body: 'Figtree Variable', system-ui, sans-serif;
+  --font-display: 'Anton', impact, 'Arial Narrow', sans-serif;
+  --gutter: max(6vw, 16px);
+}

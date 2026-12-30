@@ -1,0 +1,43 @@
+---
+import type { Flavor } from '../../data/flavors';
+import { flavorTheme } from '../../lib/theme';
+
+interface Props {
+  flavor: Flavor;
+}
+
+const { flavor } = Astro.props;
+---
+
+<div class="backdrop" style={flavorTheme(flavor)} data-backdrop></div>
+
+<style>
+  .backdrop,
+  .backdrop::before,
+  .backdrop::after {
+    position: absolute;
+    inset: 0;
+  }
+
+  .backdrop {
+    /* Below the content of its section, which must create a stacking context. */
+    z-index: -1;
+    background: radial-gradient(circle at 50% 88%, var(--glow), var(--shade) 78%);
+  }
+
+  .backdrop::before {
+    content: '';
+    background: var(--texture) center / cover;
+    mix-blend-mode: soft-light;
+    opacity: 0.75;
+  }
+
+  .backdrop::after {
+    content: '';
+    background: repeating-conic-gradient(
+      from 0deg at 50% 92%,
+      rgb(255 255 255 / 7%) 0 7deg,
+      rgb(255 255 255 / 0%) 7deg 14deg
+    );
+  }
+</style>
