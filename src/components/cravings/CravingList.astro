@@ -1,0 +1,42 @@
+---
+import type { Craving } from '../../data/cravings';
+
+interface Props {
+  cravings: readonly Craving[];
+}
+
+const { cravings } = Astro.props;
+---
+
+<div data-craving-list>
+  {cravings.map(({ word }, i) => (
+    <button type="button" class="word" aria-pressed={i === 0} data-craving={i}>
+      {word}
+    </button>
+  ))}
+</div>
+
+<style>
+  .word {
+    display: block;
+    border-radius: 8px;
+    font: 400 clamp(54px, min(8.6vw, 14.5svh), 150px) / 1.06 var(--font-display);
+    text-align: left;
+    text-transform: uppercase;
+    opacity: 0.34;
+    transition:
+      opacity 0.25s,
+      transform 0.35s;
+  }
+
+  .word[aria-pressed='true'] {
+    opacity: 1;
+    transform: translateX(18px);
+  }
+
+  @media (width < 900px) {
+    .word {
+      font-size: min(18vw, 9svh);
+    }
+  }
+</style>

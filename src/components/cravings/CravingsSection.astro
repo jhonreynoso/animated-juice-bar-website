@@ -1,0 +1,109 @@
+---
+import { cravings, cravingsCopy } from '../../data/cravings';
+import { getFlavor } from '../../lib/flavor-list';
+import { getFlavorPhoto } from '../../lib/images';
+import { flavorTheme } from '../../lib/theme';
+import FlavorBackdrop from '../ui/FlavorBackdrop.astro';
+import CravingList from './CravingList.astro';
+
+const flavor = getFlavor(cravings[0].flavor);
+const { src, width, height } = getFlavorPhoto(flavor);
+---
+
+<section
+  id="cravings"
+  class="cravings"
+  style={flavorTheme(flavor)}
+  data-section="cravings"
+  aria-labelledby="cravings-title"
+>
+  <FlavorBackdrop flavor={flavor} />
+  <div class="words">
+    <h2 id="cravings-title" class="title">
+      {cravingsCopy.title}
+    </h2>
+    <CravingList cravings={cravings} />
+  </div>
+  <div class="plate" data-plate>
+    <img class="photo" src={src} width={width} height={height} alt="" loading="lazy" />
+  </div>
+  <div class="details">
+    <p class="description" aria-live="polite" data-craving-description>
+      {flavor.description}
+    </p>
+    <button type="button" class="pill show" data-show-craving>
+      {cravingsCopy.button}
+    </button>
+  </div>
+</section>
+
+<style>
+  .cravings {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4vw;
+    align-items: center;
+    min-height: 100svh;
+    overflow: hidden;
+    padding: 12vh var(--gutter);
+    color: var(--ink);
+    isolation: isolate;
+  }
+
+  .words {
+    grid-row: 1 / 3;
+  }
+
+  .title {
+    margin-bottom: 18px;
+    font-size: clamp(24px, 2.4vw, 34px);
+  }
+
+  .plate {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 64svh);
+    aspect-ratio: 1;
+  }
+
+  .photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+  }
+
+  .details {
+    grid-column: 2;
+    text-align: center;
+  }
+
+  .description {
+    margin-bottom: 14px;
+  }
+
+  .show {
+    background: var(--ink);
+    color: var(--shade);
+  }
+
+  @media (width < 900px) {
+    .cravings {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      align-content: center;
+      padding: 84px 16px 40px;
+    }
+
+    .plate {
+      justify-self: end;
+      width: min(74vw, 38svh);
+      margin-right: -12vw;
+    }
+
+    .details {
+      grid-column: 1;
+      text-align: left;
+    }
+  }
+</style>

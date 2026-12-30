@@ -1,0 +1,79 @@
+---
+import { flavors } from '../../data/flavors';
+import { menuCopy } from '../../data/sections';
+import MenuItem from './MenuItem.astro';
+---
+
+<section id="menu" class="menu" data-section="menu">
+  <div class="track" data-track>
+    <div class="intro">
+      <h2 class="title">{menuCopy.title}</h2>
+      <p class="text">{menuCopy.text}</p>
+    </div>
+    {flavors.map((flavor, i) => (
+      <MenuItem flavor={flavor} position={i} />
+    ))}
+  </div>
+</section>
+
+<style>
+  .menu {
+    overflow: hidden;
+    background: var(--paper);
+  }
+
+  .track {
+    display: flex;
+    width: max-content;
+    height: 100svh;
+    min-height: 560px;
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 44vw;
+    height: 100%;
+    padding: 0 5vw;
+  }
+
+  .title {
+    font-size: clamp(44px, 7vw, 112px);
+  }
+
+  .text {
+    max-width: 34ch;
+    margin-top: 20px;
+  }
+
+  /* Without the scroll animation, the track is moved by hand. */
+  @media (scripting: none), (prefers-reduced-motion: reduce) {
+    .menu {
+      overflow-x: auto;
+    }
+  }
+
+  @media (width < 900px) {
+    .menu {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+    }
+
+    .track {
+      height: auto;
+      min-height: 0;
+    }
+
+    .intro {
+      width: 86vw;
+      height: 560px;
+      padding: 26px 20px;
+      scroll-snap-align: center;
+    }
+
+    .title {
+      font-size: 58px;
+    }
+  }
+</style>
