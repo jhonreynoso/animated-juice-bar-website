@@ -1,0 +1,114 @@
+---
+import { pourCopy } from '../../data/sections';
+import { FRAME_SIZE, frameUrl, LAST_FRAME } from '../../lib/pour-frames';
+import PourSteps from './PourSteps.astro';
+
+const stillFrames = {
+  '--empty-glass': `url("${frameUrl(0)}")`,
+  '--full-glass': `url("${frameUrl(LAST_FRAME)}")`,
+};
+---
+
+<section id="pour" class="pour" data-section="pour">
+  <div class="stage" data-pour-stage>
+    <div class="copy">
+      <h2 class="title">
+        {pourCopy.titleLines.map((line) => (
+          <span class="title-line">{line} </span>
+        ))}
+      </h2>
+      <PourSteps />
+    </div>
+    <canvas
+      class="glass"
+      style={stillFrames}
+      width={FRAME_SIZE.width}
+      height={FRAME_SIZE.height}
+      role="img"
+      aria-label={pourCopy.canvasLabel}
+    ></canvas>
+  </div>
+</section>
+
+<style>
+  .pour {
+    overflow: hidden;
+    background: #a19d9a;
+    color: var(--coal);
+  }
+
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    height: 100svh;
+    min-height: 560px;
+  }
+
+  /* The left edge of the video, stretched, so both columns look like the same studio. */
+  .copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 3vw 0 var(--gutter);
+    background: url('../../assets/images/pour-left-edge.webp') center / 100% 100%;
+  }
+
+  .title {
+    margin-bottom: 32px;
+    font-size: clamp(40px, 5.8vw, 96px);
+  }
+
+  .title-line {
+    display: block;
+  }
+
+  .glass {
+    display: block;
+    height: 100svh;
+    min-height: 560px;
+    aspect-ratio: 3 / 4;
+    background: var(--empty-glass) center / 100% 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .glass {
+      background-image: var(--full-glass);
+    }
+  }
+
+  @media (width < 900px) {
+    .stage {
+      --glass-width: min(100vw, 46.5svh);
+
+      display: flex;
+      flex-direction: column;
+      background:
+        url('../../assets/images/pour-left-edge.webp') left bottom / 60%
+          calc(var(--glass-width) * 4 / 3) no-repeat,
+        var(--paper);
+    }
+
+    .copy {
+      flex: 1;
+      justify-content: flex-start;
+      padding: 74px 16px 8px;
+      background: none;
+    }
+
+    .title {
+      margin-bottom: 12px;
+      font-size: 38px;
+    }
+
+    .title-line {
+      display: inline;
+    }
+
+    .glass {
+      width: var(--glass-width);
+      height: auto;
+      min-height: 0;
+      margin: auto 0 0 auto;
+    }
+  }
+</style>
