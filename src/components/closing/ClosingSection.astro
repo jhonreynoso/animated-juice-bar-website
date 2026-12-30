@@ -1,0 +1,61 @@
+---
+import { closingCopy } from '../../data/sections';
+import FruitRing from './FruitRing.astro';
+---
+
+<section id="closing" class="closing" data-section="closing">
+  <FruitRing />
+  <div>
+    <h2 class="title">
+      {closingCopy.titleLines.map((line) => (
+        <span class="line">
+          <span class="line-text" data-title-line>
+            {line}
+          </span>
+        </span>
+      ))}
+    </h2>
+    <a class="pill action" href={closingCopy.action.href}>
+      {closingCopy.action.label}
+    </a>
+  </div>
+</section>
+
+<style>
+  .closing {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    overflow: hidden;
+    padding: 90px 16px 120px;
+    background:
+      linear-gradient(rgb(27 15 8 / 85%), rgb(27 15 8 / 65%) 45%, rgb(27 15 8 / 95%)),
+      url('../../assets/images/juice-bar.webp') center / cover;
+    color: var(--paper);
+    text-align: center;
+  }
+
+  .title {
+    position: relative;
+    font-size: clamp(52px, 11vw, 170px);
+  }
+
+  /* Each line hides its text below the edge until it rises. */
+  .line {
+    display: block;
+    overflow: hidden;
+    padding-top: 0.08em;
+  }
+
+  .line-text {
+    display: block;
+  }
+
+  .action {
+    position: relative;
+    margin-top: 30px;
+    background: var(--juice);
+    color: #1d0d00;
+  }
+</style>

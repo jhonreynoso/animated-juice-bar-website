@@ -1,0 +1,32 @@
+---
+import { closingRing } from '../../data/decoration';
+import { getFlavor } from '../../lib/flavor-list';
+import { getFlavorPhoto } from '../../lib/images';
+
+const fruits = closingRing.map(({ left, top }, i) => ({
+  photo: getFlavorPhoto(getFlavor(i)),
+  style: { left: `${left}%`, top: `${top}%` },
+}));
+---
+
+<div aria-hidden="true">
+  {fruits.map(({ photo, style }) => (
+    <img
+      class="fruit"
+      style={style}
+      src={photo.src}
+      width={photo.width}
+      height={photo.height}
+      alt=""
+      loading="lazy"
+      data-ring-fruit
+    />
+  ))}
+</div>
+
+<style>
+  .fruit {
+    position: absolute;
+    width: clamp(110px, 21vw, 330px);
+  }
+</style>

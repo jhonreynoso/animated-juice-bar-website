@@ -1,0 +1,43 @@
+---
+import BuilderSection from '../components/builder/BuilderSection.astro';
+import ClosingSection from '../components/closing/ClosingSection.astro';
+import CravingsSection from '../components/cravings/CravingsSection.astro';
+import HeroSection from '../components/hero/HeroSection.astro';
+import MenuSection from '../components/menu/MenuSection.astro';
+import PourSection from '../components/pour/PourSection.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SliceSection from '../components/slice/SliceSection.astro';
+import { site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getFlavor } from '../lib/flavor-list';
+import { getFlavorPhoto } from '../lib/images';
+import { flavorTheme } from '../lib/theme';
+
+const firstFlavor = getFlavor(0);
+---
+
+<BaseLayout
+  title={site.title}
+  description={site.description}
+  themeColor={firstFlavor.colors.glow}
+  theme={flavorTheme(firstFlavor)}
+  heroImage={getFlavorPhoto(firstFlavor)}
+  icon={getFlavorPhoto(firstFlavor, 'mini')}
+>
+  <SiteHeader />
+  <main id="main">
+    <HeroSection />
+    <MenuSection />
+    <SliceSection />
+    <PourSection />
+    <BuilderSection />
+    <CravingsSection />
+    <ClosingSection />
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<script>
+  import '../scripts/main';
+</script>
