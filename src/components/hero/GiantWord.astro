@@ -1,0 +1,53 @@
+---
+import { splitLetters, wordFitLetters } from '../../lib/letters';
+
+interface Props {
+  word: string;
+}
+
+const { word } = Astro.props;
+---
+
+<div class="word" style={{ '--letters': wordFitLetters(word) }} data-word data-fades-on-exit>
+  <span class="visually-hidden" data-word-text>
+    {word}
+  </span>
+  <span aria-hidden="true" data-letters>
+    {splitLetters(word).map((letter) => (
+      <span class="letter" data-letter>
+        {letter}
+      </span>
+    ))}
+  </span>
+  <template data-letter-template>
+    <span class="letter" data-letter></span>
+  </template>
+</div>
+
+<style>
+  .word {
+    position: absolute;
+    z-index: 1;
+    top: max(72px, 9svh);
+    right: 0;
+    left: 0;
+    overflow: hidden;
+    color: var(--word);
+    font: 400 min(calc(178vw / var(--letters)), 45svh) / 1.12 var(--font-display);
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .letter {
+    display: inline-block;
+    will-change: transform;
+  }
+
+  @media (width < 900px) {
+    .word {
+      top: 62px;
+      font-size: min(calc(186vw / var(--letters)), 25svh);
+    }
+  }
+</style>

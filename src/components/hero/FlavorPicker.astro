@@ -1,0 +1,75 @@
+---
+import type { Flavor } from '../../data/flavors';
+import { getFlavorPhoto } from '../../lib/images';
+
+interface Props {
+  flavors: readonly Flavor[];
+}
+
+const { flavors } = Astro.props;
+---
+
+<div class="picker" role="group" aria-label="Elegir sabor" data-fades-on-exit>
+  {flavors.map((flavor, i) => {
+    const { src, width, height } = getFlavorPhoto(flavor, 'mini');
+    return (
+      <button type="button" class="pill option" aria-pressed={i === 0} data-flavor-option={i}>
+        <span class="name">{flavor.name}</span>
+        <img class="photo" src={src} width={width} height={height} alt="" />
+      </button>
+    );
+  })}
+</div>
+
+<style>
+  .picker {
+    position: absolute;
+    z-index: 4;
+    right: max(3vw, 12px);
+    bottom: 7svh;
+    display: grid;
+    gap: 6px;
+  }
+
+  .option {
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 0 4px 0 14px;
+  }
+
+  .option[aria-pressed='true'] {
+    background: rgb(255 255 255 / 22%);
+  }
+
+  .photo {
+    width: 42px;
+    transition: transform 0.35s;
+  }
+
+  .option[aria-pressed='true'] .photo {
+    transform: scale(1.18) rotate(60deg);
+  }
+
+  @media (width < 900px) {
+    .picker {
+      right: 0;
+      bottom: 18px;
+      left: 0;
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .option {
+      justify-content: flex-end;
+      width: 56px;
+      height: 56px;
+      padding: 0;
+    }
+
+    .name {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+  }
+</style>

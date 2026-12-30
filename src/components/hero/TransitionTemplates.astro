@@ -1,0 +1,48 @@
+---
+/** Markup that the change of flavor adds for a moment. */
+---
+
+<template data-wave-edge-template>
+  <svg class="wave-edge" aria-hidden="true">
+    <path stroke-width="110" opacity="0.22"></path>
+    <path stroke-width="58" opacity="0.45"></path>
+    <path stroke-width="24"></path>
+    <path class="glint" stroke-width="7" opacity="0.85"></path>
+  </svg>
+</template>
+<template data-droplet-template>
+  <div class="droplet"></div>
+</template>
+
+<style>
+  .wave-edge {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    pointer-events: none;
+    stroke: var(--wave-color);
+    stroke-linejoin: round;
+  }
+
+  .glint {
+    stroke: #fff;
+  }
+
+  /* A round drop with one pointed corner, centered on its position. */
+  .droplet {
+    position: absolute;
+    z-index: 3;
+    top: calc(var(--size) / -2);
+    left: calc(var(--size) / -2);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 4% 50% 50%;
+    background:
+      radial-gradient(circle at 62% 62%, rgb(255 255 255 / 60%) 0 12%, rgb(255 255 255 / 0%) 30%),
+      var(--droplet-color);
+    pointer-events: none;
+  }
+</style>

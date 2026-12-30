@@ -1,0 +1,60 @@
+---
+import { floatingPieces, type FloatingPiece } from '../../data/decoration';
+import type { Flavor } from '../../data/flavors';
+import { getFlavorPhoto, getPhoto } from '../../lib/images';
+
+interface Props {
+  flavor: Flavor;
+}
+
+const { flavor } = Astro.props;
+
+function pieceStyle({ left, top, topOnMobile = top, size }: FloatingPiece) {
+  return {
+    '--left': `${left}%`,
+    '--top': `${top}%`,
+    '--top-on-mobile': `${topOnMobile}%`,
+    '--size': size,
+  };
+}
+---
+
+<div class="pieces" aria-hidden="true" data-pieces data-fades-on-exit>
+  {floatingPieces.map((piece) => {
+    const { source } = piece;
+    const { src, width, height } =
+      'image' in source ? getPhoto(source.image) : getFlavorPhoto(flavor, source.flavorPhoto);
+    return (
+      <div class="piece" style={pieceStyle(piece)} data-piece>
+        <img class="photo" src={src} width={width} height={height} alt="" />
+      </div>
+    );
+  })}
+</div>
+
+<style>
+  .pieces {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .piece {
+    position: absolute;
+    top: var(--top);
+    left: var(--left);
+    width: max(calc(var(--size) * 1vw), calc(var(--size) * 8px));
+    will-change: transform;
+  }
+
+  .photo {
+    width: 100%;
+  }
+
+  @media (width < 900px) {
+    .piece {
+      top: var(--top-on-mobile);
+    }
+  }
+</style>

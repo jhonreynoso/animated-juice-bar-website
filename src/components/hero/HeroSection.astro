@@ -1,0 +1,58 @@
+---
+import { flavors } from '../../data/flavors';
+import { site } from '../../data/site';
+import { getFlavor } from '../../lib/flavor-list';
+import FlavorBackdrop from '../ui/FlavorBackdrop.astro';
+import FlavorInfo from './FlavorInfo.astro';
+import FlavorPicker from './FlavorPicker.astro';
+import FloatingPieces from './FloatingPieces.astro';
+import GiantWord from './GiantWord.astro';
+import SpinningFruit from './SpinningFruit.astro';
+import TransitionTemplates from './TransitionTemplates.astro';
+
+const firstFlavor = getFlavor(0);
+---
+
+<section id="hero" class="hero" data-section="hero" aria-label="Sabores">
+  <h1 class="visually-hidden">{site.title}</h1>
+  <FlavorBackdrop flavor={firstFlavor} />
+  <GiantWord word={firstFlavor.word} />
+  <SpinningFruit flavor={firstFlavor} />
+  <FloatingPieces flavor={firstFlavor} />
+  <FlavorInfo flavor={firstFlavor} />
+  <FlavorPicker flavors={flavors} />
+  <div class="paper" data-paper></div>
+  <TransitionTemplates />
+</section>
+
+<style>
+  .hero {
+    /* Diameter and center of the fruit. The rest of the cover is placed around them. */
+    --fruit-size: min(62vw, 108svh);
+    --fruit-center: calc(100% - var(--fruit-size) * 0.14);
+    --margin: max(4vw, 16px);
+
+    position: relative;
+    height: 100svh;
+    min-height: 580px;
+    overflow: hidden;
+    color: var(--ink);
+    isolation: isolate;
+  }
+
+  /* Covers everything, in the color of the next section, when the page scrolls. */
+  .paper {
+    position: absolute;
+    z-index: 8;
+    inset: 0;
+    background: var(--paper);
+    clip-path: circle(0);
+  }
+
+  @media (width < 900px) {
+    .hero {
+      --fruit-size: min(150vw, 92svh);
+      --fruit-center: calc(100% - var(--fruit-size) * 0.06);
+    }
+  }
+</style>

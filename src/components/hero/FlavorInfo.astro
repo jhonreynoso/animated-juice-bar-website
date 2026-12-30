@@ -1,0 +1,107 @@
+---
+import { flavors, type Flavor } from '../../data/flavors';
+import { flavorNumber } from '../../lib/flavor-list';
+
+interface Props {
+  flavor: Flavor;
+}
+
+const { flavor } = Astro.props;
+---
+
+<div class="info" data-fades-on-exit>
+  <div data-flavor-info>
+    <p class="number" data-info-line>
+      <span data-flavor-number>{flavorNumber(0)}</span>
+      <small class="count">de {flavors.length}</small>
+    </p>
+    <h2 class="name" data-info-line data-flavor-name>
+      {flavor.name}
+    </h2>
+    <p data-info-line data-flavor-description>
+      {flavor.description}
+    </p>
+  </div>
+  <div class="controls">
+    <button type="button" class="pill step" data-flavor-step="-1" aria-label="Sabor anterior">
+      ←
+    </button>
+    <button type="button" class="pill step" data-flavor-step="1" aria-label="Sabor siguiente">
+      →
+    </button>
+    <button type="button" class="pill toggle" data-autoplay-toggle>
+      Pausar
+    </button>
+  </div>
+</div>
+
+<style>
+  .info {
+    position: absolute;
+    z-index: 4;
+    bottom: 7svh;
+    left: var(--margin);
+    width: calc(50vw - var(--fruit-size) * 0.5 - var(--margin) - 10px);
+    max-width: 290px;
+  }
+
+  .number {
+    margin-bottom: 6px;
+    font: 400 clamp(40px, 4.4vw, 64px) / 1 var(--font-display);
+  }
+
+  .count {
+    margin-left: 6px;
+    font: 600 15px/1 var(--font-body);
+  }
+
+  .name {
+    margin-bottom: 10px;
+    font-size: clamp(28px, 3vw, 42px);
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .step {
+    width: 48px;
+    border: 2px solid currentcolor;
+    padding: 0;
+  }
+
+  .toggle {
+    border: 2px solid transparent;
+    padding: 0 18px;
+  }
+
+  @media (width < 900px) {
+    .info {
+      top: calc(76px + 26svh);
+      right: 16px;
+      bottom: auto;
+      width: auto;
+      max-width: none;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    .number {
+      float: right;
+      margin: 0;
+      font-size: 34px;
+    }
+
+    .name {
+      margin-bottom: 4px;
+      font-size: 26px;
+    }
+
+    .controls {
+      display: none;
+    }
+  }
+</style>
