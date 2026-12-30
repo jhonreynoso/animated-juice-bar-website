@@ -1,0 +1,73 @@
+---
+import { cupCopy, defaultSelection, extras, sizes } from '../../data/cup-options';
+import { flavors } from '../../data/flavors';
+import { getFlavorPhoto } from '../../lib/images';
+import { NO_BLEND } from '../../scripts/builder/selection';
+import CupDrawing from './CupDrawing.astro';
+import OptionGroup from './OptionGroup.astro';
+import OrderSummary from './OrderSummary.astro';
+
+const flavorOptions = flavors.map((flavor, i) => ({
+  value: String(i),
+  label: flavor.shortName,
+  photo: getFlavorPhoto(flavor, 'mini'),
+}));
+const blendOptions = [{ value: NO_BLEND, label: cupCopy.noBlendLabel }, ...flavorOptions];
+
+function toOption({ id, label, surcharge }: { id: string; label: string; surcharge: number }) {
+  return { value: id, label: surcharge > 0 ? `${label} +${surcharge}` : label };
+}
+---
+
+<section id="builder" class="builder" data-section="builder">
+  <div>
+    <h2 class="title">{cupCopy.title}</h2>
+    <OptionGroup legend={cupCopy.baseLegend} group="base" options={flavorOptions} />
+    <OptionGroup legend={cupCopy.blendLegend} group="blend" options={blendOptions} />
+    <OptionGroup legend={cupCopy.extrasLegend} group="extras" options={extras.map(toOption)} />
+    <OptionGroup legend={cupCopy.sizeLegend} group="size" options={sizes.map(toOption)} />
+    <OrderSummary selection={defaultSelection} />
+  </div>
+  <CupDrawing class="drawing" selection={defaultSelection} />
+</section>
+
+<style>
+  .builder {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 5vw;
+    align-items: center;
+    max-width: 1440px;
+    margin: auto;
+    padding: 14vh var(--gutter);
+    background: var(--paper);
+  }
+
+  .title {
+    margin-bottom: 26px;
+    font-size: clamp(46px, 6.2vw, 100px);
+  }
+
+  .drawing {
+    width: 100%;
+    height: min(80svh, 720px);
+    overflow: visible;
+  }
+
+  @media (width < 900px) {
+    .builder {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      padding-top: 80px;
+    }
+
+    .title {
+      font-size: 52px;
+    }
+
+    .drawing {
+      order: -1;
+      height: 430px;
+    }
+  }
+</style>

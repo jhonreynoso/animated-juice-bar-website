@@ -1,0 +1,41 @@
+---
+import { cupCopy, type CupSelection } from '../../data/cup-options';
+import { formatPrice } from '../../lib/price';
+import { orderTotal } from '../../scripts/builder/order';
+import Button from '../ui/Button.astro';
+
+interface Props {
+  selection: CupSelection;
+}
+
+const { selection } = Astro.props;
+---
+
+<div class="summary">
+  <strong class="total" aria-live="polite" data-total>
+    {formatPrice(orderTotal(selection))}
+  </strong>
+  <Button data-prepare-order>{cupCopy.orderButton}</Button>
+  <output class="order" data-order></output>
+</div>
+
+<style>
+  .summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    align-items: center;
+    margin-top: 26px;
+    border-top: 3px solid var(--coal);
+    padding-top: 18px;
+  }
+
+  .total {
+    font: 400 42px/1.1 var(--font-display);
+  }
+
+  .order {
+    flex-basis: 100%;
+    min-height: 3em;
+  }
+</style>

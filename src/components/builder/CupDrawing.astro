@@ -1,0 +1,88 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cupCopy, type CupSelection, type ExtraId } from '../../data/cup-options';
+import { getFlavor } from '../../lib/flavor-list';
+import { getFlavorPhoto, getPhoto } from '../../lib/images';
+import { blendedFlavor } from '../../scripts/builder/order';
+import IceCubes from './IceCubes.astro';
+
+interface Props extends HTMLAttributes<'svg'> {
+  selection: CupSelection;
+}
+
+const { selection, ...attributes } = Astro.props;
+const base = getFlavor(selection.base);
+const bottom = blendedFlavor(selection) ?? base;
+
+/** Position of the photo of the glass, shared by the photo and its mask. */
+const glass = { x: 171, y: 249, width: 258, height: 578 };
+
+const SEED_COUNT = 70;
+/** Looks scattered, but it is always the same, so every build gives the same page. */
+const seeds = Array.from({ length: SEED_COUNT }, (_, i) => ({
+  cx: 204 + ((i * i * 37 + i * 53) % 190),
+  cy: 350 + ((i * i * 23 + i * 89) % 400),
+}));
+
+function extraAttributes(id: ExtraId) {
+  const isSelected = selection.extras.includes(id);
+  return {
+    'data-extra': id,
+    ...(isSelected ? {} : { style: { opacity: 0, visibility: 'hidden' } }),
+  };
+}
+---
+
+<svg
+  viewBox="60 100 460 760"
+  role="img"
+  aria-label={cupCopy.drawingLabel}
+  data-cup-drawing
+  {...attributes}
+>
+  {/* The mask marks where there is juice. It gets the color of the mix, and the photo of the
+      glass on top adds the light and shadows. */}
+  <mask id="juice-area" mask-type="alpha">
+    <image href={getPhoto('glass-juice-mask').src} {...glass} />
+  </mask>
+  <linearGradient id="juice-mix" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0.3" stop-color={base.colors.juice} data-juice-top></stop>
+    <stop offset="0.68" stop-color={bottom.colors.juice} data-juice-bottom></stop>
+  </linearGradient>
+  <radialGradient id="cup-shadow">
+    <stop offset="0" stop-color="#22140a" stop-opacity="0.42"></stop>
+    <stop offset="1" stop-color="#22140a" stop-opacity="0"></stop>
+  </radialGradient>
+
+  <ellipse cx="312" cy="818" rx="170" ry="24" fill="url(#cup-shadow)"></ellipse>
+  <g data-cup>
+    <image
+      href={getPhoto('mint-1').src}
+      x="318"
+      y="128"
+      width="142"
+      height="154"
+      {...extraAttributes('mint')}
+    />
+    <g mask="url(#juice-area)">
+      <rect x="160" y="240" width="280" height="600" fill="url(#juice-mix)"></rect>
+      <g {...extraAttributes('ice')}>
+        <IceCubes />
+      </g>
+      <g fill="#1c130c" {...extraAttributes('chia')}>
+        {seeds.map((seed) => (
+          <ellipse {...seed} rx="3.4" ry="2.5" />
+        ))}
+      </g>
+    </g>
+    <image href={getPhoto('glass').src} {...glass} />
+    <image
+      href={getFlavorPhoto(base).src}
+      x="84"
+      y="166"
+      width="190"
+      height="190"
+      {...extraAttributes('slice')}
+    />
+  </g>
+</svg>

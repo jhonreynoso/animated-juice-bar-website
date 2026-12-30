@@ -1,0 +1,88 @@
+---
+import type { ImageMetadata } from 'astro';
+import { defaultSelection } from '../../data/cup-options';
+import { isOptionSelected, type OptionGroup } from '../../scripts/builder/selection';
+
+interface Option {
+  value: string;
+  label: string;
+  photo?: ImageMetadata;
+}
+
+interface Props {
+  legend: string;
+  group: OptionGroup;
+  options: readonly Option[];
+}
+
+const { legend, group, options } = Astro.props;
+---
+
+<fieldset class="group">
+  <legend class="legend">{legend}</legend>
+  <div class="options">
+    {options.map(({ value, label, photo }) => (
+      <button
+        type="button"
+        class:list={['pill', 'option', { 'has-photo': photo }]}
+        aria-pressed={isOptionSelected(defaultSelection, group, value)}
+        data-option-group={group}
+        data-option-value={value}
+      >
+        {photo && (
+          <img
+            class="photo"
+            src={photo.src}
+            width={photo.width}
+            height={photo.height}
+            alt=""
+            loading="lazy"
+          />
+        )}
+        {label}
+      </button>
+    ))}
+  </div>
+</fieldset>
+
+<style>
+  .group {
+    margin: 0 0 18px;
+    border: 0;
+    padding: 0;
+  }
+
+  .legend {
+    margin-bottom: 9px;
+    padding: 0;
+    font-weight: 800;
+  }
+
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .option {
+    gap: 9px;
+    border: 2px solid var(--sand);
+    padding: 0 17px;
+    background: #fff;
+    color: var(--coal);
+  }
+
+  .has-photo {
+    padding-left: 7px;
+  }
+
+  .photo {
+    width: 32px;
+  }
+
+  .option[aria-pressed='true'] {
+    border-color: var(--coal);
+    background: var(--coal);
+    color: var(--paper);
+  }
+</style>

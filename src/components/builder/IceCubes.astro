@@ -1,0 +1,27 @@
+---
+const cubes = [
+  { x: 204, y: 318, angle: -12 },
+  { x: 292, y: 330, angle: 14 },
+  { x: 236, y: 392, angle: 28 },
+];
+---
+
+<linearGradient id="ice" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#fff" stop-opacity="0.62"></stop>
+  <stop offset="0.55" stop-color="#fff" stop-opacity="0.14"></stop>
+  <stop offset="1" stop-color="#fff" stop-opacity="0.42"></stop>
+</linearGradient>
+{cubes.map(({ x, y, angle }) => (
+  <g transform={`translate(${x} ${y}) rotate(${angle})`}>
+    <rect
+      width="58"
+      height="58"
+      rx="11"
+      fill="url(#ice)"
+      stroke="#fff"
+      stroke-opacity="0.8"
+      stroke-width="2"
+    />
+    <path d="M10 14Q28 4 46 12L40 24Q26 17 13 27Z" fill="#fff" opacity="0.55" />
+  </g>
+))}
